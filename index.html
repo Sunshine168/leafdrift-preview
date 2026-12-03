@@ -747,7 +747,7 @@
     },
     {
       "label": "方案 2B",
-      "layout": "rows",
+      "layout": "columns",
       "theme": "deep"
     }
   ]
@@ -756,7 +756,7 @@
     return [variant.id, variant];
   }));
   var choices = palette.defaults.map(function (choice) { return { ...choice }; });
-  var typographyEnabled = false;
+  var typographyEnabled = true;
   var wordmark = '';
 
   var style = document.createElement('style');
@@ -800,6 +800,7 @@
   document.getElementById('variants').after(typographyControl, wordmarkControl, panel);
   var wordmarkSelect = wordmarkControl.querySelector('select');
   var typographyToggle = typographyControl.querySelector('input');
+  typographyToggle.checked = typographyEnabled;
 
   var layoutSelect = panel.querySelector('#palette-layout');
   var themeSelect = panel.querySelector('#palette-theme');
@@ -829,7 +830,7 @@
     var front = typographyEnabled ? layout.typographyFace : layoutSource.faces.front;
     VARIANTS[index] = {
       id: palette.defaults[index].layout === choice.layout && palette.defaults[index].theme === choice.theme
-        ? originalVariants[palette.layouts[palette.defaults[index].layout].assetVariant].id
+        ? Object.keys(originalVariants)[index]
         : choice.layout + '-' + choice.theme,
       label: choice.label,
       note: layout.name + ' · ' + theme.name,
